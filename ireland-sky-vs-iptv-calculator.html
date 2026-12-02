@@ -1,0 +1,129 @@
+<div id="ie-tv-calc" style="background:linear-gradient(150deg,#1B0F36,#0E061E);border:1.5px solid rgba(204,255,0,0.42);border-radius:26px;padding:32px 28px;max-width:960px;margin:34px auto;color:#ffffff;box-shadow:0 24px 60px rgba(0,0,0,0.5);">
+  <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(204,255,0,0.12);border:1px solid rgba(204,255,0,0.4);color:#CCFF00;font-size:10.5px;font-weight:900;letter-spacing:0.12em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:12px;">
+    ✦ Interactive 2026 Ireland Cord-Cutter Tool
+  </div>
+  <h3 style="font-size:clamp(26px,3vw,38px);font-weight:950;letter-spacing:-0.04em;margin:0 0 8px;line-height:1.08;color:#F5F2E6;">
+    Irish TV &amp; Sports Bill <span style="color:#CCFF00;">Savings Calculator</span>
+  </h3>
+  <p style="color:#C6BDD9;font-size:14.5px;line-height:1.65;margin:0 0 24px;max-width:680px;">
+    Select the TV bundles, sports add-ons, and streaming apps your household currently pays for in Ireland to calculate your exact 12-month Euro savings.
+  </p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:24px;align-items:start;">
+    <div style="display:flex;flex-direction:column;gap:11px;">
+      <div style="font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:0.14em;color:#D0B3FF;margin-bottom:2px;">
+        1. Current Irish TV &amp; Streaming Add-Ons
+      </div>
+
+      <label style="display:flex;justify-content:space-between;align-items:center;background:#140A29;border:1px solid rgba(168,125,255,0.22);padding:12px 14px;border-radius:14px;cursor:pointer;">
+        <span style="display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700;color:#fff;">
+          <input type="checkbox" class="ie-addon" data-cost="40" checked style="accent-color:#CCFF00;width:18px;height:18px;">
+          Base TV Bundle (Sky / Virgin Ireland)
+        </span>
+        <span style="color:#CCFF00;font-weight:900;font-size:13.5px;">€40/mo</span>
+      </label>
+
+      <label style="display:flex;justify-content:space-between;align-items:center;background:#140A29;border:1px solid rgba(168,125,255,0.22);padding:12px 14px;border-radius:14px;cursor:pointer;">
+        <span style="display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700;color:#fff;">
+          <input type="checkbox" class="ie-addon" data-cost="40" checked style="accent-color:#CCFF00;width:18px;height:18px;">
+          Sky Sports + Sports Extra (TNT / Premier)
+        </span>
+        <span style="color:#CCFF00;font-weight:900;font-size:13.5px;">€40/mo</span>
+      </label>
+
+      <label style="display:flex;justify-content:space-between;align-items:center;background:#140A29;border:1px solid rgba(168,125,255,0.22);padding:12px 14px;border-radius:14px;cursor:pointer;">
+        <span style="display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700;color:#fff;">
+          <input type="checkbox" class="ie-addon" data-cost="12" checked style="accent-color:#CCFF00;width:18px;height:18px;">
+          GAA+ / Clubber Seasonal Passes (Avg)
+        </span>
+        <span style="color:#CCFF00;font-weight:900;font-size:13.5px;">€12/mo</span>
+      </label>
+
+      <label style="display:flex;justify-content:space-between;align-items:center;background:#140A29;border:1px solid rgba(168,125,255,0.22);padding:12px 14px;border-radius:14px;cursor:pointer;">
+        <span style="display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700;color:#fff;">
+          <input type="checkbox" class="ie-addon" data-cost="26" checked style="accent-color:#CCFF00;width:18px;height:18px;">
+          VOD Apps (Netflix + Disney+ Standard)
+        </span>
+        <span style="color:#CCFF00;font-weight:900;font-size:13.5px;">€26/mo</span>
+      </label>
+
+      <div style="margin-top:6px;">
+        <div style="font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:0.14em;color:#D0B3FF;margin-bottom:8px;">
+          2. Household Screens Needed
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <button type="button" id="ie-scr-1" onclick="window.setIeScreens(1)" style="padding:11px;border-radius:12px;border:1.5px solid #CCFF00;background:#CCFF00;color:#0A0416;font-weight:900;font-size:12.5px;cursor:pointer;">
+            1 Screen (€59.99/yr)
+          </button>
+          <button type="button" id="ie-scr-2" onclick="window.setIeScreens(2)" style="padding:11px;border-radius:12px;border:1.5px solid rgba(168,125,255,0.3);background:#140A29;color:#C6BDD9;font-weight:800;font-size:12.5px;cursor:pointer;">
+            2 Screens (€89.99/yr)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:linear-gradient(155deg,#281054,#090314);border:1.5px solid rgba(204,255,0,0.5);border-radius:20px;padding:26px 22px;text-align:center;">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.14em;color:#D0B3FF;font-weight:900;">
+        Your Estimated Annual Savings
+      </div>
+      <div id="ie-annual-save" style="font-size:clamp(44px,5vw,60px);font-weight:950;letter-spacing:-0.05em;color:#CCFF00;line-height:1.05;margin:10px 0;">
+        €1,356.01
+      </div>
+      <div style="font-size:13px;color:#F5F2E6;margin-bottom:18px;">
+        Old Cost: <strong id="ie-old-yr" style="color:#FCA5A5;text-decoration:line-through;">€1,416.00</strong>
+        &nbsp;→&nbsp; IPTV VIP: <strong id="ie-new-yr" style="color:#CCFF00;">€59.99/yr</strong>
+      </div>
+
+      <div style="background:rgba(14,6,30,0.65);border:1px solid rgba(168,125,255,0.2);border-radius:12px;padding:12px 14px;margin-bottom:18px;text-align:left;font-size:12.5px;color:#C6BDD9;line-height:1.65;">
+        <div>✓ <strong style="color:#fff;">Recommended Speed:</strong> <span id="ie-speed-rec">25 Mbps+ Irish Broadband (4K Ready)</span></div>
+        <div>✓ <strong style="color:#fff;">Included:</strong> RTÉ, TG4, Virgin Media, Sky/TNT 50fps, GAA &amp; 100K+ VOD</div>
+      </div>
+
+      <a id="ie-calc-wa" href="https://wa.me/447916621368?text=%5BIPTV%20Irish%20Calculator%5D%20Hi%21%20I%20just%20calculated%20%E2%82%AC1%2C356%2Fyear%20in%20TV%20savings.%20Can%20I%20start%20with%20a%20Free%20Trial%3F" target="_blank" rel="noopener noreferrer nofollow" class="button button-orange" style="width:100%;min-height:48px;font-size:13px;">
+        Claim Free Trial &amp; Lock In Savings ↗
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var screens = 1;
+  function recalc() {
+    var monthlyOld = 0;
+    document.querySelectorAll('#ie-tv-calc .ie-addon:checked').forEach(function(cb) {
+      monthlyOld += parseFloat(cb.getAttribute('data-cost') || '0');
+    });
+    if (screens === 2 && monthlyOld > 0) monthlyOld += 15;
+    var yearlyOld = monthlyOld * 12;
+    var yearlyNew = screens === 1 ? 59.99 : 89.99;
+    var saved = Math.max(0, yearlyOld - yearlyNew);
+
+    document.getElementById('ie-old-yr').textContent = '€' + yearlyOld.toLocaleString('en-IE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    document.getElementById('ie-new-yr').textContent = '€' + yearlyNew.toFixed(2) + '/yr';
+    document.getElementById('ie-annual-save').textContent = '€' + saved.toLocaleString('en-IE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    document.getElementById('ie-speed-rec').textContent = screens === 1 ? '25 Mbps+ Irish Broadband (4K Ready)' : '50 Mbps+ Eir / Virgin / Siro Fibre (Dual 4K)';
+
+    var msg = '[IPTV Irish Calculator] Hi! I just calculated €' + Math.round(saved) + '/year in TV savings (' + screens + ' Screen' + (screens > 1 ? 's' : '') + '). Can I start with a Free Trial?';
+    document.getElementById('ie-calc-wa').href = 'https://wa.me/447916621368?text=' + encodeURIComponent(msg);
+  }
+
+  window.setIeScreens = function(n) {
+    screens = n;
+    var b1 = document.getElementById('ie-scr-1');
+    var b2 = document.getElementById('ie-scr-2');
+    b1.style.borderColor = n === 1 ? '#CCFF00' : 'rgba(168,125,255,0.3)';
+    b1.style.background = n === 1 ? '#CCFF00' : '#140A29';
+    b1.style.color = n === 1 ? '#0A0416' : '#C6BDD9';
+    b2.style.borderColor = n === 2 ? '#CCFF00' : 'rgba(168,125,255,0.3)';
+    b2.style.background = n === 2 ? '#CCFF00' : '#140A29';
+    b2.style.color = n === 2 ? '#0A0416' : '#C6BDD9';
+    recalc();
+  };
+
+  document.querySelectorAll('#ie-tv-calc .ie-addon').forEach(function(cb) {
+    cb.addEventListener('change', recalc);
+  });
+  recalc();
+})();
+</script>
